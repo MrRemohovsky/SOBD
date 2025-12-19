@@ -1,0 +1,19 @@
+version: '3'
+
+services:
+  jupyter:
+    image: jupyter/pyspark-notebook:x86_64-ubuntu-22.04
+
+    user: "1000:1000"
+    command: start-notebook.sh --NotebookApp.token=''
+    ports:
+      - '10000:8888'
+
+    environment:
+      - NB_UID=1000
+      - NB_GID=1000
+      - CHOWN_HOME=yes
+      - CHOWN_HOME_OPTS=-R
+
+    volumes:
+      - "./:/home/jovyan/work"
